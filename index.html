@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Toy Cloud PoS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f0f2f5;
+        font-family: "Inter", sans-serif;
+        color: #1e293b;
+      }
+
+      /* --- MÀN HÌNH ĐĂNG NHẬP --- */
+      #login-screen {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(-45deg, #0f172a, #1e3a8a, #3b82f6, #06b6d4);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .login-box {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 50px 40px;
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 420px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .login-title {
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+        font-size: 1.8rem;
+      }
+      .login-subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin-bottom: 40px;
+      }
+
+      .form-control {
+        border-radius: 12px;
+        padding: 14px 16px;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+      }
+      .form-control:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        background-color: #ffffff;
+      }
+
+      .btn-login {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        color: white;
+      }
+
+      /* --- MÀN HÌNH APP --- */
+      #app-screen {
+        display: none;
+        padding-top: 30px;
+        padding-bottom: 50px;
+      }
+      .header-title {
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #0f172a;
+      }
+      .product-card {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        background: #ffffff;
+        height: 100%;
+        overflow: hidden;
+      }
+      .product-card:hover {
+        border-color: #3b82f6;
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+      }
+      .product-img-wrapper {
+        background-color: #f8fafc;
+        padding: 20px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .product-img {
+        width: 100%;
+        height: 180px;
+        object-fit: contain;
+      }
+      .cart-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e2e8f0;
+        position: sticky;
+        top: 30px;
+      }
+      .list-group-item {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 15px 0;
+        background: transparent;
+      }
+      .badge-price {
+        background-color: #f1f5f9;
+        color: #475569;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        display: inline-block;
+      }
+      .author-footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #94a3b8;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login-screen">
+      <div class="login-box text-center">
+        <h3 class="login-title">Art Toy Cloud PoS</h3>
+        <p class="login-subtitle">Hệ thống quản trị bán lẻ Multi-tenant</p>
+
+        <div class="mb-4 text-start">
+          <label class="form-label text-slate-600 small fw-bold ms-1"
+            >Tên đăng nhập</label
+          >
+          <input
+            type="text"
+            id="username"
+            class="form-control"
+            placeholder="Nhập tên đăng nhập..."
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="mb-5 text-start">
+          <label class="form-label text-slate-600 small fw-bold ms-1"
+            >Mật khẩu</label
+          >
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Nhập mật khẩu..."
+            required
+            autocomplete="off"
+          />
+        </div>
+        <button class="btn btn-login w-100 fs-6" onclick="login()">
+          Đăng nhập hệ thống
+        </button>
+      </div>
+    </div>
+
+    <div id="app-screen" class="container">
+      <div
+        class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom"
+      >
+        <h3 class="header-title mb-0">Chi nhánh T001</h3>
+        <div class="d-flex align-items-center">
+          <div class="me-4 text-end">
+            <div class="small text-muted fw-semibold">Phiên đăng nhập</div>
+            <div
+              class="fw-bold text-primary"
+              id="user-info"
+              style="font-size: 0.95rem"
+            ></div>
+          </div>
+          <button
+            id="btn-add-product"
+            class="btn btn-dark btn-sm me-2 fw-semibold px-3 py-2"
+            style="display: none; border-radius: 8px"
+            onclick="showAddProductModal()"
+          >
+            + Nhập hàng
+          </button>
+          <button
+            id="btn-delete-product"
+            class="btn btn-danger btn-sm me-2 fw-semibold px-3 py-2"
+            style="display: none; border-radius: 8px"
+            onclick="showDeleteProductModal()"
+          >
+            - Xóa hàng
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm fw-semibold px-3 py-2"
+            style="border-radius: 8px"
+            onclick="logout()"
+          >
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8">
+          <div class="row g-4" id="product-container">
+            <div class="col-md-4" id="card-P001">
+              <div
+                class="product-card text-center"
+                onclick="addToCart('P001', 'Labubu Time to Chill', 450000)"
+              >
+                <div class="product-img-wrapper">
+                  <img
+                    src="images/P001.jpg"
+                    class="product-img"
+                    onerror="
+                      this.src = 'https://via.placeholder.com/200?text=No+Image'
+                    "
+                  />
+                </div>
+                <div class="p-3">
+                  <h6 class="fw-bold mb-2">Labubu Time to Chill</h6>
+                  <p class="text-primary fw-bold mb-0">450,000 đ</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4" id="card-P002">
+              <div
+                class="product-card text-center"
+                onclick="addToCart('P002', 'Mokoko V3 Fall in Wild', 550000)"
+              >
+                <div class="product-img-wrapper">
+                  <img
+                    src="images/P002.jpg"
+                    class="product-img"
+                    onerror="
+                      this.src = 'https://via.placeholder.com/200?text=No+Image'
+                    "
+                  />
+                </div>
+                <div class="p-3">
+                  <h6 class="fw-bold mb-2">Mokoko V3 Fall in Wild</h6>
+                  <p class="text-primary fw-bold mb-0">550,000 đ</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4" id="card-P003">
+              <div
+                class="product-card text-center"
+                onclick="addToCart('P003', 'The Monsters Macaron', 380000)"
+              >
+                <div class="product-img-wrapper">
+                  <img
+                    src="images/P003.jpg"
+                    class="product-img"
+                    onerror="
+                      this.src = 'https://via.placeholder.com/200?text=No+Image'
+                    "
+                  />
+                </div>
+                <div class="p-3">
+                  <h6 class="fw-bold mb-2">The Monsters Macaron</h6>
+                  <p class="text-primary fw-bold mb-0">380,000 đ</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="cart-box">
+            <h5 class="fw-bold mb-4">🛒 Đơn hàng hiện tại</h5>
+            <ul id="cart-list" class="list-group mb-4">
+              <li class="list-group-item text-muted text-center border-0">
+                Giỏ hàng đang trống
+              </li>
+            </ul>
+            <div
+              class="d-flex justify-content-between align-items-center mb-4 p-3 rounded"
+              style="background-color: #f8fafc"
+            >
+              <h6 class="mb-0 fw-bold text-slate-600">Tổng tiền:</h6>
+              <h4 class="text-end text-primary fw-bold mb-0">
+                <span id="total-price">0</span> đ
+              </h4>
+            </div>
+
+            <div class="mb-3">
+              <input
+                type="text"
+                id="cust-name"
+                class="form-control"
+                placeholder="Tên khách hàng"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="mb-4">
+              <input
+                type="email"
+                id="cust-email"
+                class="form-control"
+                placeholder="Email nhận biên lai"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <button
+              class="btn btn-primary w-100 fs-6 py-3 fw-bold"
+              onclick="processCheckout()"
+              style="border-radius: 12px"
+            >
+              XÁC NHẬN THANH TOÁN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-footer">
+        Kiến trúc Điện toán Đám mây AWS &bull; Đồ án SaaS PoS
+      </div>
+    </div>
+
+    <script>
+      let currentToken = "";
+      let currentRole = "";
+      let cart = [];
+
+      // ĐĂNG NHẬP BẰNG PHÍM ENTER
+      document
+        .getElementById("password")
+        .addEventListener("keypress", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            login();
+          }
+        });
+
+      async function login() {
+        const u = document.getElementById("username").value;
+        const p = document.getElementById("password").value;
+        if (!u || !p)
+          return alert("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");
+
+        try {
+          const res = await fetch("http://127.0.0.1:8000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: u, password: p }),
+          });
+          const data = await res.json();
+
+          if (res.ok) {
+            currentToken = data.token;
+            currentRole = data.role;
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("app-screen").style.display = "block";
+            document.getElementById("user-info").innerText =
+              `${u} (${data.role.toUpperCase()})`;
+
+            if (currentRole === "manager") {
+              document.getElementById("btn-add-product").style.display =
+                "inline-block";
+              document.getElementById("btn-delete-product").style.display =
+                "inline-block";
+            }
+          } else alert(`Truy cập bị từ chối: ${data.detail}`);
+        } catch (error) {
+          alert("Không thể kết nối đến Máy chủ Backend!");
+        }
+      }
+
+      function logout() {
+        currentToken = "";
+        currentRole = "";
+        cart = [];
+        renderCart();
+        document.getElementById("login-screen").style.display = "flex";
+        document.getElementById("app-screen").style.display = "none";
+        document.getElementById("btn-add-product").style.display = "none";
+        document.getElementById("btn-delete-product").style.display = "none";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+      }
+
+      async function showAddProductModal() {
+        const id = prompt("Nhập mã sản phẩm mới (VD: P004):");
+        if (!id) return;
+        const name = prompt("Nhập tên sản phẩm:");
+        const price = prompt("Nhập giá tiền (VNĐ):");
+        const stock = prompt("Nhập số lượng tồn kho:");
+
+        if (id && name && price && stock) {
+          const res = await fetch("http://127.0.0.1:8000/add-product", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Token": currentToken,
+            },
+            body: JSON.stringify({
+              id: id,
+              name: name,
+              price: parseFloat(price),
+              stock: parseInt(stock),
+            }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            alert(`✅ HOÀN TẤT: ${data.message}`);
+            document.getElementById("product-container").innerHTML += `
+                        <div class="col-md-4" id="card-${id}">
+                            <div class="product-card text-center" onclick="addToCart('${id}', '${name}', ${price})">
+                                <div class="product-img-wrapper">
+                                    <img src="images/${id}.jpg" class="product-img" onerror="this.src='https://via.placeholder.com/200?text=No+Image'">
+                                </div>
+                                <div class="p-3">
+                                    <h6 class="fw-bold mb-2">${name}</h6>
+                                    <p class="text-primary fw-bold mb-0">${parseFloat(price).toLocaleString()} đ</p>
+                                </div>
+                            </div>
+                        </div>`;
+          } else alert(`❌ TỪ CHỐI: ${data.detail}`);
+        }
+      }
+
+      async function showDeleteProductModal() {
+        const id = prompt(
+          "Nhập mã sản phẩm cần xóa khỏi Cơ sở dữ liệu (VD: P004):",
+        );
+        if (!id) return;
+
+        if (
+          confirm(
+            `CẢNH BÁO: Bạn có chắc chắn muốn xóa vĩnh viễn sản phẩm ${id} khỏi kho không?`,
+          )
+        ) {
+          try {
+            const res = await fetch(
+              `http://127.0.0.1:8000/delete-product/${id}`,
+              {
+                method: "DELETE",
+                headers: { "X-Token": currentToken },
+              },
+            );
+            const data = await res.json();
+            if (res.ok) {
+              alert(`✅ ${data.message}`);
+              const cardToRemove = document.getElementById(`card-${id}`);
+              if (cardToRemove) cardToRemove.remove();
+            } else alert(`❌ TỪ CHỐI: ${data.detail}`);
+          } catch (error) {
+            alert("MẤT KẾT NỐI VỚI MÁY CHỦ!");
+          }
+        }
+      }
+
+      function addToCart(id, name, price) {
+        let item = cart.find((i) => i.product_id === id);
+        if (item) item.quantity += 1;
+        else
+          cart.push({ product_id: id, name: name, price: price, quantity: 1 });
+        renderCart();
+      }
+
+      function updateCartQuantity(id, change) {
+        let item = cart.find((i) => i.product_id === id);
+        if (item) {
+          item.quantity += change;
+          if (item.quantity <= 0) removeFromCart(id);
+          else renderCart();
+        }
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((item) => item.product_id !== id);
+        renderCart();
+      }
+
+      function renderCart() {
+        const list = document.getElementById("cart-list");
+        list.innerHTML = "";
+        let total = 0;
+        if (cart.length === 0) {
+          list.innerHTML =
+            '<li class="list-group-item text-muted text-center border-0">Giỏ hàng đang trống</li>';
+        } else {
+          cart.forEach((item) => {
+            total += item.price * item.quantity;
+            list.innerHTML += `
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold text-dark">${item.name}</div>
+                                <div class="d-flex align-items-center mt-2">
+                                    <button class="btn btn-sm btn-outline-secondary py-0 px-2 fw-bold" onclick="updateCartQuantity('${item.product_id}', -1)">-</button>
+                                    <span class="mx-3 fw-bold text-primary">${item.quantity}</span>
+                                    <button class="btn btn-sm btn-outline-secondary py-0 px-2 fw-bold" onclick="updateCartQuantity('${item.product_id}', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="badge-price mb-2">${(item.price * item.quantity).toLocaleString()} đ</div><br>
+                                <button class="btn btn-sm btn-outline-danger py-0 px-2 fw-bold" style="font-size: 0.75rem;" onclick="removeFromCart('${item.product_id}')">✕ Bỏ</button>
+                            </div>
+                        </li>`;
+          });
+        }
+        document.getElementById("total-price").innerText =
+          total.toLocaleString();
+      }
+
+      async function processCheckout() {
+        if (cart.length === 0) return alert("Giỏ hàng chưa có sản phẩm!");
+        const name = document.getElementById("cust-name").value;
+        const email = document.getElementById("cust-email").value;
+        if (!name || !email)
+          return alert(
+            "Vui lòng điền đủ thông tin khách hàng để lập biên lai!",
+          );
+
+        const payload = {
+          tenant_id: "T001",
+          customer_name: name,
+          customer_email: email,
+          items: cart.map((i) => ({
+            product_id: i.product_id,
+            quantity: i.quantity,
+          })),
+        };
+
+        try {
+          const res = await fetch("http://127.0.0.1:8000/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            alert(
+              `✅ GIAO DỊCH THÀNH CÔNG\n\nMã đơn hàng: ${data.order_id}\nTổng thanh toán: ${data.total_paid.toLocaleString()} VNĐ\n\nDữ liệu đã được đồng bộ lên Cloud.`,
+            );
+            cart = [];
+            renderCart();
+            document.getElementById("cust-name").value = "";
+            document.getElementById("cust-email").value = "";
+          } else alert(`❌ LỖI NGHIỆP VỤ: ${data.detail}`);
+        } catch (error) {
+          alert("MẤT KẾT NỐI VỚI MÁY CHỦ!");
+        }
+      }
+    </script>
+  </body>
+</html>
